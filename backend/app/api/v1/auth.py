@@ -7,6 +7,7 @@ from app.core.security import hash_password
 from app.database import get_db
 from app.models.user import User
 from app.schemas.user import UserCreate, UserResponse
+from app.api.deps import get_current_user, require_roles
 
 router = APIRouter(prefix="/api/v1/auth", tags=["Auth"])
 
@@ -38,3 +39,16 @@ def login(payload: LoginRequest, db: Session = Depends(get_db)):
 
     token = create_access_token(user.id, user.role)
     return TokenResponse(access_token=token)
+
+@router.get("/me", response_model=UserResponse)
+def read_me(current_user: User = Depends(get_current_user)):
+    return current_user
+
+@router.get("/admin-only")
+def admin_only(current_user: User = Depends(require_roles("admin"))):
+    return {"message": f"Welcome admin {current_user.full_name}"}
+
+
+@router.get("/farmer-only")
+def farmer_only(current_user: User = Depends(require_roles("farmer"))):
+    return {"message": f"Welcome farmer {current_user.full_name}"}
