@@ -1,8 +1,10 @@
 from fastapi import FastAPI
 from app.api.v1.auth import router as auth_router
+from app.api.v1.farm import router as farms_router
 
 app = FastAPI(title="Agriconnect API", version="1.0.0")
 app.include_router(auth_router)
+app.include_router(farms_router)
 
 @app.get("/")
 def root():
