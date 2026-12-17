@@ -7,9 +7,17 @@ from app.api.v1.expense import router as expense_router
 from app.api.v1.product import router as product_router
 from app.api.v1.order import router as order_router
 from app.api.v1.dashboard import router as dashboard_router
+from fastapi.middleware.cors import CORSMiddleware
 
 
 app = FastAPI(title="Agriconnect API", version="1.0.0")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 app.include_router(auth_router)
 app.include_router(farms_router)
 app.include_router(crops_router)
