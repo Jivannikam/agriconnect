@@ -24,6 +24,7 @@ export default function Navbar() {
       <span style={{ marginLeft: "auto" }}>
         {user.full_name} ({user.role})
         <Link to="/marketplace" style={linkStyle}>Marketplace</Link>
+        <Link to="/orders" style={linkStyle}>Orders</Link>
       </span>
       <button onClick={logout}>Logout</button>
     </nav>

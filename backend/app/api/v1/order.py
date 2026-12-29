@@ -1,13 +1,13 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
-
 from app.api.deps import get_current_user, require_roles
 from app.database import get_db
 from app.models.order import Order
 from app.models.product import Product
 from app.models.user import User
 from app.schemas.order import OrderCreate, OrderResponse, OrderStatusUpdate
+from sqlalchemy.orm import Session, selectinload
 
 router = APIRouter(prefix="/api/v1/orders", tags=["Orders"])
 
@@ -56,8 +56,9 @@ def list_my_orders(
         query = select(Order).where(Order.seller_id == current_user.id)
     else:
         query = select(Order)
-    return db.scalars(query.order_by(Order.id.desc())).all()
-
+    return db.scalars(
+        query.options(selectinload(Order.product)).order_by(Order.id.desc())
+    ).all()
 
 @router.patch("/{order_id}/status", response_model=OrderResponse)
 def update_order_status(

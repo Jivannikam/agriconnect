@@ -19,6 +19,7 @@ class OrderResponse(BaseModel):
 
     id: int
     product_id: int
+    product_title: str | None = None
     buyer_id: int
     seller_id: int
     quantity_quintals: Decimal
