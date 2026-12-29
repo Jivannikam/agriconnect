@@ -18,6 +18,9 @@ export default function Navbar() {
     <nav style={barStyle}>
       <strong>AgriConnect</strong>
       <Link to="/" style={linkStyle}>Home</Link>
+            {user.role === "farmer" && (
+        <Link to="/farms" style={linkStyle}>My Farms</Link>
+      )}
       <span style={{ marginLeft: "auto" }}>
         {user.full_name} ({user.role})
       </span>
