@@ -7,6 +7,7 @@ import Register from "./pages/Register";
 import Farms from "./pages/Farms";
 import Marketplace from "./pages/Marketplace";
 import Orders from "./pages/Orders";
+import Dashboard from "./pages/Dashboard";
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
         <Route path="/farms" element={<Farms />} />
         <Route path="/marketplace" element={<Marketplace />} />
         <Route path="/orders" element={<Orders />} />
+        <Route path="/dashboard" element={<Dashboard />} />
       </Route>
     </Routes>
   );

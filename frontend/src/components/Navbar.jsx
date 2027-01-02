@@ -14,17 +14,18 @@ export default function Navbar() {
   };
   const linkStyle = { color: "white", textDecoration: "none" };
 
-  return (
+     return (
     <nav style={barStyle}>
       <strong>AgriConnect</strong>
       <Link to="/" style={linkStyle}>Home</Link>
-            {user.role === "farmer" && (
+      {user.role === "farmer" && (
         <Link to="/farms" style={linkStyle}>My Farms</Link>
       )}
+      <Link to="/marketplace" style={linkStyle}>Marketplace</Link>
+      <Link to="/orders" style={linkStyle}>Orders</Link>
+      <Link to="/dashboard" style={linkStyle}>Dashboard</Link>
       <span style={{ marginLeft: "auto" }}>
         {user.full_name} ({user.role})
-        <Link to="/marketplace" style={linkStyle}>Marketplace</Link>
-        <Link to="/orders" style={linkStyle}>Orders</Link>
       </span>
       <button onClick={logout}>Logout</button>
     </nav>
