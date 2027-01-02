@@ -24,6 +24,7 @@ export default function Navbar() {
       <Link to="/marketplace" style={linkStyle}>Marketplace</Link>
       <Link to="/orders" style={linkStyle}>Orders</Link>
       <Link to="/dashboard" style={linkStyle}>Dashboard</Link>
+      <Link to="/crop-cycles" style={linkStyle}>Crop Cycles</Link>
       <span style={{ marginLeft: "auto" }}>
         {user.full_name} ({user.role})
       </span>
